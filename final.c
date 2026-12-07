@@ -1,4 +1,4 @@
-
+Q01.c
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -17,7 +17,7 @@ int main() {
     char name[N] = {'S', 'A', 'B', 'C', 'G'};
 
     int x[N] = {0, 2, 0, 4, 5};
-    int y[N] = {0, 0, 2, 0, 0};
+    int y[N] = {0, 0, 1, 0, 0};
 
     int g[N], h[N], parent[N], closed[N] = {0};
     int start = 0, goal = 4;
@@ -109,7 +109,7 @@ int main() {
 }
 
 
-
+Q02.c
 #include <stdio.h>
 
 char board[4][4];
@@ -196,7 +196,7 @@ int main() {
     return 0;
 }
 
-
+Q03.c
 
 #include <stdio.h>
 
@@ -282,7 +282,7 @@ int main() {
     return 0;
 }
 
-
+Q04.c
 
 #include <stdio.h>
 
@@ -377,7 +377,7 @@ int main() {
     return 0;
 }
 
-
+Q05.c
 
 #include <stdio.h>
 
@@ -460,7 +460,7 @@ int main() {
     return 0;
 }
 
-
+Q06.c
 
 #include <stdio.h>
 
@@ -557,7 +557,7 @@ int main() {
     return 0;
 }
 
-
+Q06B.c
 
 #include <stdio.h>
 #include <stdlib.h>
