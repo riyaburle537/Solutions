@@ -301,30 +301,160 @@ Q33
 #include <math.h>
 
 #define N 4
-#define POP 30
-#define GEN 100
+#define POP 20
+#define GEN 30
+#define MAX 16
+#define EPOCHS 100
 
 int pop[POP][N], next[POP][N], best[N];
 
-double lr[] = {0.001,0.005,0.01,0.05,0.1};
-int layers[] = {1,2,3,4};
-int neurons[] = {16,32,64,128};
-int batch[] = {16,32,64,128};
+double lr[] = {0.01, 0.05, 0.1, 0.2};
+int layers[] = {1, 2, 3};
+int neurons[] = {4, 8, 16};
+int batch[] = {1, 4, 8, 16};
 
-int domain[N] = {5,4,4,4};
+int domain[N] = {4, 3, 3, 4};
 
 double bestScore = -99999;
 
-// Simulated validation accuracy
+double data[100][2];
+int label[100];
+
+double sigmoid(double x) {
+    return 1.0 / (1.0 + exp(-x));
+}
+
+// Train neural network and calculate validation accuracy
 double fitness(int a[]) {
-    double score = 98;
 
-    score -= 200*fabs(lr[a[0]]-0.01);
-    score -= 3*abs(layers[a[1]]-2);
-    score -= 0.05*abs(neurons[a[2]]-64);
-    score -= 0.04*abs(batch[a[3]]-32);
+    double rate = lr[a[0]];
+    int L = layers[a[1]];
+    int H = neurons[a[2]];
+    int B = batch[a[3]];
 
-    return score;
+    double w[4][MAX][MAX+1] = {0};
+    double out[5][MAX] = {0};
+    double delta[4][MAX] = {0};
+
+    int size[5];
+
+    size[0] = 2;
+
+    for (int l = 1; l <= L; l++)
+        size[l] = H;
+
+    size[L+1] = 1;
+
+    // Initialize weights
+    for (int l = 0; l <= L; l++)
+        for (int j = 0; j < size[l+1]; j++)
+            for (int i = 0; i <= size[l]; i++)
+                w[l][j][i] =
+                    sin(1+l*100+j*20+i)*0.5;
+
+    // Training
+    for (int epoch = 0; epoch < EPOCHS; epoch++) {
+
+        for (int start = 0; start < 80; start += B) {
+
+            double grad[4][MAX][MAX+1] = {0};
+
+            int end = start+B;
+
+            if (end > 80)
+                end = 80;
+
+            for (int s = start; s < end; s++) {
+
+                out[0][0] = data[s][0];
+                out[0][1] = data[s][1];
+
+                // Forward propagation
+                for (int l = 0; l <= L; l++) {
+
+                    for (int j = 0; j < size[l+1]; j++) {
+
+                        double sum = w[l][j][size[l]];
+
+                        for (int i = 0; i < size[l]; i++)
+                            sum += w[l][j][i]*out[l][i];
+
+                        out[l+1][j] = sigmoid(sum);
+                    }
+                }
+
+                // Output error
+                delta[L][0] =
+                    label[s]-out[L+1][0];
+
+                // Backpropagation
+                for (int l = L-1; l >= 0; l--) {
+
+                    for (int j = 0; j < size[l+1]; j++) {
+
+                        double error = 0;
+
+                        for (int k = 0; k < size[l+2]; k++)
+                            error += delta[l+1][k]
+                                     *w[l+1][k][j];
+
+                        double v = out[l+1][j];
+
+                        delta[l][j] = error*v*(1-v);
+                    }
+                }
+
+                // Accumulate gradients
+                for (int l = 0; l <= L; l++) {
+
+                    for (int j = 0; j < size[l+1]; j++) {
+
+                        for (int i = 0; i < size[l]; i++)
+                            grad[l][j][i] +=
+                                delta[l][j]*out[l][i];
+
+                        grad[l][j][size[l]] += delta[l][j];
+                    }
+                }
+            }
+
+            // Update weights using batch gradient
+            for (int l = 0; l <= L; l++)
+                for (int j = 0; j < size[l+1]; j++)
+                    for (int i = 0; i <= size[l]; i++)
+                        w[l][j][i] +=
+                            rate*grad[l][j][i]/(end-start);
+        }
+    }
+
+    // Validation accuracy
+    int correct = 0;
+
+    for (int s = 80; s < 100; s++) {
+
+        out[0][0] = data[s][0];
+        out[0][1] = data[s][1];
+
+        for (int l = 0; l <= L; l++) {
+
+            for (int j = 0; j < size[l+1]; j++) {
+
+                double sum = w[l][j][size[l]];
+
+                for (int i = 0; i < size[l]; i++)
+                    sum += w[l][j][i]*out[l][i];
+
+                out[l+1][j] = sigmoid(sum);
+            }
+        }
+
+        int predicted = out[L+1][0] >= 0.5;
+
+        if (predicted == label[s])
+            correct++;
+    }
+
+    return 100.0*correct/20;
 }
 
 void copy(int a[], int b[]) {
@@ -332,72 +462,93 @@ void copy(int a[], int b[]) {
         a[i] = b[i];
 }
 
+double scores[POP];
+
 int selectParent() {
     int a = rand()%POP;
     int b = rand()%POP;
 
-    return fitness(pop[a]) > fitness(pop[b]) ? a : b;
+    return scores[a] > scores[b] ? a : b;
 }
 
 int main() {
+
     srand(42);
 
+    // Generate sample classification dataset
+    for (int s = 0; s < 100; s++) {
+
+        data[s][0] = rand()%100/100.0;
+        data[s][1] = rand()%100/100.0;
+
+        label[s] = data[s][0]+data[s][1] > 1;
+    }
+
+    // Initialize population
     for (int p = 0; p < POP; p++)
         for (int i = 0; i < N; i++)
             pop[p][i] = rand()%domain[i];
 
+    // Genetic Algorithm
     for (int gen = 0; gen <= GEN; gen++) {
 
         for (int p = 0; p < POP; p++) {
-            double score = fitness(pop[p]);
 
-            if (score > bestScore) {
-                bestScore = score;
-                copy(best,pop[p]);
+            scores[p] = fitness(pop[p]);
+
+            if (scores[p] > bestScore) {
+
+                bestScore = scores[p];
+                copy(best, pop[p]);
             }
         }
 
-        if (gen%10 == 0)
+        if (gen%5 == 0)
             printf("Generation %d: %.2f%%\n",
-                   gen,bestScore);
+                   gen, bestScore);
 
         if (gen == GEN)
             break;
 
-        copy(next[0],best);
+        // Elitism
+        copy(next[0], best);
 
         for (int p = 1; p < POP; p++) {
+
             int a = selectParent();
             int b = selectParent();
             int cut = rand()%N;
 
+            // Crossover
             for (int i = 0; i < N; i++)
                 next[p][i] = i < cut ?
                              pop[a][i] : pop[b][i];
 
+            // Mutation
             if (rand()%100 < 40) {
+
                 int i = rand()%N;
+
                 next[p][i] = rand()%domain[i];
             }
         }
 
         for (int p = 0; p < POP; p++)
-            copy(pop[p],next[p]);
+            copy(pop[p], next[p]);
     }
 
     printf("\nOptimized Hyperparameters:\n");
 
-    printf("Learning Rate: %.3f\n",lr[best[0]]);
-    printf("Hidden Layers: %d\n",layers[best[1]]);
-    printf("Neurons: %d\n",neurons[best[2]]);
-    printf("Batch Size: %d\n",batch[best[3]]);
+    printf("Learning Rate: %.3f\n", lr[best[0]]);
+    printf("Hidden Layers: %d\n", layers[best[1]]);
+    printf("Neurons: %d\n", neurons[best[2]]);
+    printf("Batch Size: %d\n", batch[best[3]]);
 
-    printf("Simulated Validation Accuracy: %.2f%%\n",
+    printf("Validation Accuracy: %.2f%%\n",
            bestScore);
 
     return 0;
 }
-
 Q34
 
 // QUESTION 34
