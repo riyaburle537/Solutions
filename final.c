@@ -2072,6 +2072,7 @@ int y[11] = {0,3,1,5,8,2,7,4,9,6,3};
 
 int pop[POP][N], next[POP][N];
 int best[N], bestCost = 99999;
+int initialCost = 0;
 
 int distance(int a, int b) {
     return abs(x[a]-x[b]) + abs(y[a]-y[b]);
@@ -2126,6 +2127,7 @@ void crossover(int a[], int b[], int child[]) {
 int main() {
     srand(42);
 
+    // Generate random population
     for (int p = 0; p < POP; p++) {
 
         for (int i = 0; i < N; i++)
@@ -2135,8 +2137,14 @@ int main() {
             swap(&pop[p][i], &pop[p][rand()%(i+1)]);
     }
 
+    printf("Genetic Algorithm - Delivery Route\n");
+
+    printf("\nFitness Improvement Graph:\n");
+    printf("Each * represents 1 unit of distance saved\n\n");
+
     for (int gen = 0; gen <= GEN; gen++) {
 
+        // Evaluate fitness
         for (int p = 0; p < POP; p++) {
 
             int cost = fitness(pop[p]);
@@ -2147,11 +2155,19 @@ int main() {
             }
         }
 
+        // Record initial best distance
+        if (gen == 0)
+            initialCost = bestCost;
+
+        // Plot fitness improvement
         if (gen%10 == 0) {
-            printf("Generation %3d: %3d ",
+
+            printf("Generation %3d: Distance=%3d | ",
                    gen, bestCost);
 
-            for (int i = 0; i < bestCost/2; i++)
+            int improvement = initialCost-bestCost;
+
+            for (int i = 0; i < improvement; i++)
                 printf("*");
 
             printf("\n");
@@ -2160,14 +2176,16 @@ int main() {
         if (gen == GEN)
             break;
 
-        // Preserve best chromosome
+        // Elitism
         copy(next[0], best);
 
         for (int p = 1; p < POP; p++) {
 
+            // Selection
             int a = selectParent();
             int b = selectParent();
 
+            // Crossover
             crossover(pop[a], pop[b], next[p]);
 
             // Mutation
@@ -2176,6 +2194,7 @@ int main() {
                      &next[p][rand()%N]);
         }
 
+        // Update population
         for (int p = 0; p < POP; p++)
             copy(pop[p], next[p]);
     }
@@ -2188,11 +2207,15 @@ int main() {
 
     printf("Warehouse\n");
 
-    printf("Best Distance Found: %d\n", bestCost);
+    printf("\nInitial Distance: %d\n", initialCost);
+    printf("Optimized Distance: %d\n", bestCost);
+    printf("Distance Saved: %d\n", initialCost-bestCost);
+
+    printf("Percentage Improvement: %.2f%%\n",
+           100.0*(initialCost-bestCost)/initialCost);
 
     return 0;
 }
-
 
 Q24.c   
 #include <stdio.h>
