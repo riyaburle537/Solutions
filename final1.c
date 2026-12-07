@@ -1761,42 +1761,243 @@ Q43
 #include <math.h>
 
 #define N 4
-#define P 30
-#define ITER 150
+#define P 15
+#define ITER 30
+#define SAMPLES 100
+#define TRAIN 80
+#define MAX_H 16
+#define MAX_L 3
+#define EPOCHS 100
 
-double lr[] = {0.001,0.005,0.01,0.05,0.1};
-int neurons[] = {16,32,64,128};
-int batch[] = {16,32,64,128};
-int layers[] = {1,2,3,4};
+double lr[] = {0.01, 0.05, 0.1, 0.2};
+int neurons[] = {4, 8, 16};
+int batch[] = {4, 8, 16};
+int layers[] = {1, 2, 3};
 
-int maximum[N] = {4,3,3,3};
+int maximum[N] = {3, 2, 2, 2};
+
+double data[SAMPLES][2];
+int label[SAMPLES];
 
 double pos[P][N], vel[P][N];
 double pbest[P][N], gbest[N];
 
 double pscore[P], gscore = -1e9;
 
+double cache[4][3][3][3];
+int evaluated[4][3][3][3];
+
 double random01() {
-    return (double)rand()/RAND_MAX;
+    return (double)rand() / RAND_MAX;
 }
 
+double sigmoid(double x) {
+    return 1.0 / (1.0 + exp(-x));
+}
+
+// Generate classification dataset
+void generateData() {
+    for (int i = 0; i < SAMPLES; i++) {
+        data[i][0] = random01();
+        data[i][1] = random01();
+
+        label[i] =
+            data[i][0] + data[i][1] > 1.0;
+    }
+}
+
+// Train neural network and return validation accuracy
+double trainNetwork(double rate, int H,
+                    int B, int L) {
+
+    double w[MAX_L+1][MAX_H][MAX_H] = {0};
+    double bias[MAX_L+1][MAX_H] = {0};
+
+    double a[MAX_L+2][MAX_H];
+    double delta[MAX_L+1][MAX_H];
+
+    double dw[MAX_L+1][MAX_H][MAX_H];
+    double db[MAX_L+1][MAX_H];
+
+    int size[MAX_L+2];
+
+    size[0] = 2;
+
+    for (int l = 1; l <= L; l++)
+        size[l] = H;
+
+    size[L+1] = 1;
+
+    // Deterministic weight initialization
+    unsigned int seed = 123;
+
+    for (int l = 0; l <= L; l++) {
+        for (int j = 0; j < size[l+1]; j++) {
+            for (int k = 0; k < size[l]; k++) {
+
+                seed = seed*1664525u+1013904223u;
+
+                w[l][j][k] =
+                    (seed%1000)/1000.0-0.5;
+            }
+        }
+    }
+
+    // Training
+    for (int epoch = 0; epoch < EPOCHS; epoch++) {
+
+        for (int start = 0; start < TRAIN;
+             start += B) {
+
+            int end = start+B;
+
+            if (end > TRAIN)
+                end = TRAIN;
+
+            // Reset gradients
+            for (int l = 0; l <= L; l++) {
+                for (int j = 0;
+                     j < size[l+1]; j++) {
+
+                    db[l][j] = 0;
+
+                    for (int k = 0;
+                         k < size[l]; k++)
+                        dw[l][j][k] = 0;
+                }
+            }
+
+            for (int s = start; s < end; s++) {
+
+                a[0][0] = data[s][0];
+                a[0][1] = data[s][1];
+
+                // Forward propagation
+                for (int l = 0; l <= L; l++) {
+                    for (int j = 0;
+                         j < size[l+1]; j++) {
+
+                        double z = bias[l][j];
+
+                        for (int k = 0;
+                             k < size[l]; k++)
+                            z += w[l][j][k]*a[l][k];
+
+                        a[l+1][j] = sigmoid(z);
+                    }
+                }
+
+                // Output layer error
+                delta[L][0] =
+                    a[L+1][0]-label[s];
+
+                // Backpropagation
+                for (int l = L-1; l >= 0; l--) {
+                    for (int j = 0;
+                         j < size[l+1]; j++) {
+
+                        double error = 0;
+
+                        for (int k = 0;
+                             k < size[l+2]; k++)
+
+                            error += w[l+1][k][j]*
+                                     delta[l+1][k];
+
+                        double v = a[l+1][j];
+
+                        delta[l][j] =
+                            error*v*(1-v);
+                    }
+                }
+
+                // Accumulate gradients
+                for (int l = 0; l <= L; l++) {
+                    for (int j = 0;
+                         j < size[l+1]; j++) {
+
+                        db[l][j] += delta[l][j];
+
+                        for (int k = 0;
+                             k < size[l]; k++)
+
+                            dw[l][j][k] +=
+                                delta[l][j]*a[l][k];
+                    }
+                }
+            }
+
+            // Mini-batch weight update
+            for (int l = 0; l <= L; l++) {
+                for (int j = 0;
+                     j < size[l+1]; j++) {
+
+                    bias[l][j] -=
+                        rate*db[l][j]/(end-start);
+
+                    for (int k = 0;
+                         k < size[l]; k++)
+
+                        w[l][j][k] -=
+                            rate*dw[l][j][k]/
+                            (end-start);
+                }
+            }
+        }
+    }
+
+    // Validation
+    int correct = 0;
+
+    for (int s = TRAIN; s < SAMPLES; s++) {
+
+        a[0][0] = data[s][0];
+        a[0][1] = data[s][1];
+
+        for (int l = 0; l <= L; l++) {
+            for (int j = 0; j < size[l+1]; j++) {
+
+                double z = bias[l][j];
+
+                for (int k = 0; k < size[l]; k++)
+                    z += w[l][j][k]*a[l][k];
+
+                a[l+1][j] = sigmoid(z);
+            }
+        }
+
+        int prediction = a[L+1][0] >= 0.5;
+
+        if (prediction == label[s])
+            correct++;
+    }
+
+    return 100.0*correct/(SAMPLES-TRAIN);
+}
+
+// Fitness based on actual validation accuracy
 double fitness(double a[]) {
+
     int l = (int)(a[0]+0.5);
     int n = (int)(a[1]+0.5);
     int b = (int)(a[2]+0.5);
     int h = (int)(a[3]+0.5);
 
-    double score = 98;
+    // Avoid retraining previously evaluated models
+    if (!evaluated[l][n][b][h]) {
 
-    score -= 200*fabs(lr[l]-0.01);
-    score -= 0.05*abs(neurons[n]-64);
-    score -= 0.04*abs(batch[b]-32);
-    score -= 3*abs(layers[h]-2);
+        cache[l][n][b][h] =
+            trainNetwork(lr[l], neurons[n],
+                         batch[b], layers[h]);
 
-    return score;
+        evaluated[l][n][b][h] = 1;
+    }
+
+    return cache[l][n][b][h];
 }
 
 void display(double a[]) {
+
     printf("Learning Rate: %.3f\n",
            lr[(int)(a[0]+0.5)]);
 
@@ -1809,41 +2010,55 @@ void display(double a[]) {
     printf("Hidden Layers: %d\n",
            layers[(int)(a[3]+0.5)]);
 
-    printf("Simulated Accuracy: %.2f%%\n",
+    printf("Validation Accuracy: %.2f%%\n",
            fitness(a));
 }
 
 int main() {
+
     srand(42);
 
-    double initial[N] = {4,0,3,3};
+    generateData();
 
+    double initial[N] = {0,0,2,2};
+
+    // Initialize particles
     for (int p = 0; p < P; p++) {
+
         pscore[p] = -1e9;
 
         for (int i = 0; i < N; i++) {
-            pos[p][i] = random01()*maximum[i];
-            vel[p][i] = random01()*2-1;
+
+            pos[p][i] =
+                random01()*maximum[i];
+
+            vel[p][i] =
+                random01()*2-1;
         }
     }
 
     for (int i = 0; i < N; i++)
         pos[0][i] = initial[i];
 
+    // PSO optimization
     for (int t = 0; t <= ITER; t++) {
 
         for (int p = 0; p < P; p++) {
 
             double score = fitness(pos[p]);
 
+            // Update personal best
             if (score > pscore[p]) {
+
                 pscore[p] = score;
 
                 for (int i = 0; i < N; i++)
                     pbest[p][i] = pos[p][i];
             }
 
+            // Update global best
             if (score > gscore) {
+
                 gscore = score;
 
                 for (int i = 0; i < N; i++)
@@ -1851,13 +2066,19 @@ int main() {
             }
         }
 
+        if (t%5 == 0)
+            printf("Iteration %d: %.2f%%\n",
+                   t,gscore);
+
         if (t == ITER)
             break;
 
+        // Update velocity and position
         for (int p = 0; p < P; p++) {
             for (int i = 0; i < N; i++) {
 
-                vel[p][i] = 0.7*vel[p][i]
+                vel[p][i] =
+                    0.7*vel[p][i]
                     +1.5*random01()*
                     (pbest[p][i]-pos[p][i])
                     +1.5*random01()*
@@ -1874,15 +2095,18 @@ int main() {
         }
     }
 
-    printf("Before Optimization:\n");
+    printf("\nBefore Optimization:\n");
     display(initial);
 
     printf("\nAfter Optimization:\n");
     display(gbest);
 
+    printf("\nAccuracy Improvement: %.2f "
+           "percentage points\n",
+           gscore-fitness(initial));
+
     return 0;
 }
-
 
 Q44
 
