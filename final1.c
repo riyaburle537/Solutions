@@ -1,5 +1,15 @@
 Q31
-
+A communication network consists of 10 routers interconnected through multiple 
+links. Each link has a different transmission cost, and the objective is to identify a low
+cost path between a source and destination. 
+Implement a Genetic Algorithm to optimize network routing. 
+Requirements: 
+• Represent a candidate route as a chromosome. 
+• Define fitness using total routing cost. 
+• Ensure that routes contain valid connected links. 
+• Apply selection, crossover and mutation. 
+• Identify the route with minimum cost. 
+Expected output: Optimized network path and total routing cost.
 // QUESTION 31
 #include <stdio.h>
 #include <stdlib.h>
@@ -129,7 +139,17 @@ int main() {
 
 
 Q32
-
+A machine learning dataset contains 20 input features. Some features are irrelevant or 
+redundant, and using all features may increase computational complexity. 
+Develop a Genetic Algorithm to identify an optimal subset of features that maximizes 
+classification accuracy while minimizing the number of selected features. 
+Requirements: 
+• Represent each chromosome using a binary string of length 20. 
+• 1 indicates selected feature and 0 indicates excluded feature. 
+• Define fitness using classification accuracy and feature count. 
+• Apply selection, crossover and mutation. 
+• Compare model performance using all features and selected features. 
+Expected output: Optimal feature subset and classification performance.
 // QUESTION 32
 #include <stdio.h>
 #include <stdlib.h>
@@ -294,7 +314,18 @@ int main() {
 }
 
 Q33
-
+A researcher wants to optimize the hyperparameters of a neural network to improve 
+classification performance.The parameters include learning rate, number of hidden layers, number of neurons and 
+batch size. 
+Develop a Genetic Algorithm to identify an effective hyperparameter combination. 
+Requirements: 
+• Represent hyperparameters as chromosomes. 
+• Define fitness using validation accuracy or another suitable validation metric. 
+• Apply selection, crossover and mutation. 
+• Evaluate different generations. 
+• Identify the best hyperparameter combination. 
+Expected output: Optimized hyperparameters and corresponding model 
+performance.
 // QUESTION 33
 #include <stdio.h>
 #include <stdlib.h>
@@ -550,7 +581,17 @@ int main() {
     return 0;
 }
 Q34
-
+A wireless sensor network must cover a geographical area using a limited number of 
+sensor nodes. Each sensor has a specified communication and sensing range. 
+Develop a Genetic Algorithm to identify suitable sensor positions that maximize 
+coverage while minimizing the number of sensors. 
+Requirements: 
+• Represent sensor positions as chromosomes. 
+• Define fitness using coverage percentage and number of sensors. 
+• Avoid unnecessary overlap between sensor coverage regions. 
+• Apply selection, crossover and mutation. 
+• Display the optimized sensor positions. 
+Expected output: Optimized sensor placement and coverage percentage. 
 // QUESTION 34
 #include <stdio.h>
 #include <stdlib.h>
@@ -684,7 +725,20 @@ int main() {
 
 
 Q35
-
+A smart city has four interconnected traffic signals. Each signal controls traffic moving 
+in different directions. Traffic density varies throughout the day, resulting in different 
+vehicle waiting times. 
+Develop a PSO-based optimization system to determine the optimal green signal 
+duration for each traffic signal to minimize the average waiting time of vehicles. 
+Requirements: 
+• Represent each particle as a set of green signal durations. 
+• Initialize particle positions and velocities randomly. 
+• Define a fitness function based on average vehicle waiting time. 
+• Implement personal best (pBest) and global best (gBest). 
+• Update particle velocity and position using PSO equations. 
+• Apply minimum and maximum signal duration constraints. 
+• Plot the fitness improvement over iterations. 
+Expected output: Optimized traffic signal timings and minimum average waiting time.
 // QUESTION 35
 #include <stdio.h>
 #include <stdlib.h>
@@ -818,7 +872,19 @@ int main() {
 
 
 Q36
-
+A logistics company operates 10 electric vehicles to deliver packages to 30 customers. 
+Each vehicle has a limited battery capacity, and different routes consume different 
+amounts of energy. 
+Develop a PSO-based optimization system to minimize the total energy consumption of 
+the delivery fleet. 
+Requirements: 
+• Represent each particle as a candidate delivery solution. 
+• Define a fitness function based on total energy consumption. 
+• Consider vehicle battery capacity and delivery constraints. 
+• Implement pBest and gBest updates. 
+• Identify the optimal delivery solution. 
+• Compare energy consumption before and after optimization. 
+Expected output: Energy-efficient delivery solution and total energy consumption. 
 // QUESTION 36
 #include <stdio.h>
 #include <stdlib.h>
@@ -983,7 +1049,18 @@ int main() {
 
 
 Q37
-
+A cloud service provider has 10 virtual machines and 20 incoming computational tasks. 
+Each task has different CPU and memory requirements. 
+Develop a PSO-based resource allocation system to distribute tasks among virtual 
+machines while minimizing load imbalance and resource wastage. 
+Requirements: 
+• Represent each particle as a task-to-VM allocation. 
+• Define fitness using CPU utilization, memory utilization and load imbalance. 
+• Consider VM capacity constraints. 
+• Implement velocity and position updates. 
+• Identify the best task allocation. 
+• Compare resource utilization before and after optimization. 
+Expected output: Optimized VM allocation and balanced resource utilization. 
 // QUESTION 37
 #include <stdio.h>
 #include <stdlib.h>
@@ -1136,7 +1213,18 @@ int main() {
 
 
 Q38
-
+A wireless sensor network must monitor a geographical area using a limited number of 
+sensors. Each sensor has a fixed sensing radius, and the objective is to maximize the 
+geographical area covered by the sensors. 
+Develop a PSO-based sensor placement system. 
+Requirements: 
+• Represent each particle as the coordinates of sensor nodes. 
+• Initialize particle positions randomly. 
+• Define fitness using percentage of area covered. 
+• Implement pBest and gBest. 
+• Apply boundary constraints to sensor positions. 
+• Display the optimized sensor positions and coverage area. 
+Expected output: Optimal sensor locations and maximum coverage percentage. 
 // QUESTION 38
 #include <stdio.h>
 #include <stdlib.h>
@@ -1250,7 +1338,19 @@ int main() {
 
 
 Q39
-
+A power generation company operates five generators with different generation 
+capacities and operating costs. 
+The company must generate a specified amount of electricity while minimizing the total 
+generation cost. 
+Develop a PSO-based economic load dispatch optimization system. 
+Requirements: 
+• Represent each particle as the power output of five generators. 
+• Define fitness using the total generation cost. 
+• Consider minimum and maximum generator capacities. 
+• Ensure total generation meets the required electricity demand. 
+• Implement PSO velocity and position updates. 
+• Display the optimal power distribution and generation cost. 
+Expected output: Minimum-cost power generation schedule. 
 // QUESTION 39
 #include <stdio.h>
 #include <stdlib.h>
@@ -1396,7 +1496,18 @@ int main() {
 }
 
 Q40
-
+A manufacturing company produces multiple products using different machines. Each 
+machine has a limited operating capacity, and each product requires a specific 
+amount of processing time. 
+Develop a PSO-based optimization system to minimize the total production cost and 
+processing time. 
+Requirements: 
+• Represent each particle as a production allocation. 
+• Define a fitness function based on production cost and completion time. 
+• Consider machine capacity constraints.
+• Update particle positions and velocities. 
+• Identify the best production allocation. 
+Expected output: Optimized production plan. 
 // QUESTION 40
 #include <stdio.h>
 #include <stdlib.h>
@@ -1551,7 +1662,18 @@ int main() {
 
 
 Q41
-
+A municipality supplies water to five residential areas through a network of pipelines 
+and pumps. Each area has a different water demand, and pumping water incurs energy 
+costs. 
+Develop a PSO-based optimization system to minimize pumping energy while satisfying 
+the water demand of all residential areas. 
+Requirements: 
+• Represent particles as water flow allocations. 
+• Define fitness using total pumping energy. 
+• Consider pipeline capacity constraints. 
+• Ensure minimum water demand is satisfied. 
+• Display the optimized water distribution. 
+Expected output: Energy-efficient water distribution plan.
 // QUESTION 41
 #include <stdio.h>
 #include <stdlib.h>
@@ -1662,7 +1784,18 @@ int main() {
 
 
 Q42
-
+A solar power plant wants to maximize electricity generation by selecting suitable tilt 
+angles for its solar panels. 
+Develop a PSO-based optimization system to determine the optimal tilt angle under 
+specified sunlight conditions. 
+Requirements: 
+• Represent each particle as a candidate tilt angle. 
+• Define fitness using estimated solar energy generation. 
+• Set minimum and maximum tilt angle constraints. 
+• Implement PSO. 
+• Compare energy generation at the initial and optimized angles. 
+Expected output: Optimal solar panel tilt angle and maximum estimated energy 
+generation.
 // QUESTION 42
 #include <stdio.h>
 #include <stdlib.h>
@@ -1754,7 +1887,20 @@ int main() {
 }
 
 Q43
-
+A researcher wants to improve the classification accuracy of a neural network by 
+optimizing its hyperparameters. 
+The parameters include learning rate, number of hidden neurons, batch size and 
+number of hidden layers. 
+Develop a PSO-based hyperparameter optimization system. 
+Requirements: 
+• Represent each particle as a hyperparameter combination. 
+• Define fitness using validation accuracy or validation loss. 
+• Initialize particle positions and velocities. 
+• Update pBest and gBest. 
+• Evaluate different hyperparameter combinations. 
+• Compare the model performance before and after optimization. 
+Expected output: Optimized hyperparameter combination and corresponding 
+classification performance.
 // QUESTION 43
 #include <stdio.h>
 #include <stdlib.h>
@@ -2109,7 +2255,17 @@ int main() {
 }
 
 Q44
-
+A machine learning dataset contains 20 features. Some features are irrelevant or 
+redundant, which can reduce model efficiency. 
+Develop a PSO-based feature selection system to identify the most useful subset of 
+features. 
+Requirements: 
+• Represent each particle using a binary vector of length 20. 
+• 1 indicates selected feature and 0 indicates excluded feature. 
+• Define fitness using classification accuracy and number of selected features. 
+• Implement Binary PSO. 
+• Compare classification performance using all features and selected features. 
+Expected output: Optimal feature subset and classification accuracy.
 // QUESTION 44
 #include <stdio.h>
 #include <stdlib.h>
@@ -2281,7 +2437,17 @@ int main() {
 
 
 Q45
-
+A computer network consists of 10 routers interconnected through communication 
+links. Each link has a different transmission cost and delay. 
+Develop a PSO-based optimization system to find an efficient path between a source 
+router and destination router. 
+Requirements: 
+• Represent particles as candidate network paths. 
+• Define fitness using transmission cost and delay. 
+• Ensure that selected paths contain valid network links. 
+• Implement pBest and gBest. 
+• Identify the best routing path. 
+Expected output: Optimized network path with minimum routing cost
 // QUESTION 45
 #include <stdio.h>
 #include <stdlib.h>
@@ -2432,7 +2598,18 @@ int main() {
 }
 
 Q46
-
+A medical imaging application needs to segment an image into different regions based 
+on pixel intensity. 
+Develop a PSO-based image segmentation system to identify optimal intensity 
+thresholds. 
+Requirements: 
+• Represent each particle as a set of image segmentation thresholds. 
+• Define fitness using Otsu's between-class variance or another suitable 
+segmentation objective. 
+• Implement particle position and velocity updates. 
+• Identify optimal thresholds. 
+• Compare the original image and segmented image. 
+Expected output: Segmented image and optimal threshold values.
 
 // QUESTION 46
 #include <stdio.h>
@@ -2606,7 +2783,22 @@ int main() {
 
 
 Q47
-
+A logistics company has a central warehouse and 10 customer locations where 
+packages must be delivered. A delivery vehicle must visit every customer exactly once 
+and return to the warehouse. Each route between two locations has a different 
+distance. 
+Develop an ACO-based optimization system to identify the shortest delivery route. 
+Requirements: 
+• Represent the warehouse and customer locations as graph nodes. 
+• Define distances between locations using a distance matrix. 
+• Initialize pheromone values on all possible routes. 
+• Calculate transition probabilities using pheromone intensity and heuristic 
+information. 
+• Implement ant tour construction. 
+• Apply pheromone evaporation and pheromone deposition. 
+• Identify the shortest delivery route. 
+• Plot the improvement in route distance over iterations. 
+Expected output: Optimal delivery route and minimum total distance. 
 // QUESTION 47
 #include <stdio.h>
 #include <stdlib.h>
@@ -2752,7 +2944,19 @@ int main() {
 
 
 Q48
-
+An ambulance service needs to transport patients from a hospital to different 
+emergency locations in a city. The road network consists of several intersections, and 
+each road has a different travelling time.
+Develop an ACO-based route optimization system to identify the shortest-time path 
+from the hospital to an emergency location. 
+Requirements: 
+• Represent intersections as graph nodes. 
+• Assign travelling times to road connections. 
+• Initialize pheromone values. 
+• Calculate the probability of selecting the next intersection. 
+• Implement pheromone updating. 
+• Identify the minimum-time route. 
+Expected output: Optimized ambulance route and estimated travelling time.
 // QUESTION 48
 #include <stdio.h>
 #include <stdlib.h>
@@ -2906,7 +3110,19 @@ int main() {
 }
 
 Q49
-
+A communication network consists of 10 routers connected through multiple 
+communication links. Each link has a different transmission cost and delay. 
+Develop an ACO-based network routing system to identify an efficient path between a 
+source router and a destination router. 
+Requirements: 
+• Represent routers as graph nodes. 
+• Define link costs and connectivity. 
+• Initialize pheromone levels on network links. 
+• Define heuristic information based on link cost. 
+• Implement ant-based route selection. 
+• Update pheromone levels based on successful paths. 
+• Identify the path with minimum routing cost. 
+Expected output: Optimized network path and total routing cost. 
 // QUESTION 49
 #include <stdio.h>
 #include <stdlib.h>
@@ -3071,7 +3287,18 @@ int main() {
 }
 
 Q50
-
+A tourist wants to visit eight tourist attractions in a city, starting and ending at the hotel. 
+The distances between tourist locations are different. 
+Develop an ACO-based tourist route recommendation system to minimize the total 
+travelling distance. 
+Requirements: 
+• Represent tourist locations as graph nodes. 
+• Define a distance matrix. 
+• Implement pheromone-based route selection. 
+• Apply pheromone evaporation and deposition. 
+• Find the shortest visiting sequence. 
+• Display the optimized tourist itinerary. 
+Expected output: Shortest tourist route and total distance.
 // QUESTION 50
 #include <stdio.h>
 #include <stdlib.h>
@@ -3219,7 +3446,19 @@ int main() {
 
 
 Q51
-
+A manufacturing company has five machines and ten production jobs. Each job 
+requires processing on specific machines, and the objective is to minimize the total 
+production time. 
+Develop an ACO-based scheduling system to identify an efficient sequence of jobs. 
+Requirements: 
+• Represent jobs as nodes. 
+• Define processing times and job dependencies. 
+• Initialize pheromone values. 
+• Define heuristic information based on processing time. 
+• Implement ant-based job sequence construction. 
+• Apply pheromone updating. 
+• Identify the sequence with minimum completion time. 
+Expected output: Optimized job sequence and minimum production time.
 // QUESTION 51
 #include <stdio.h>
 #include <stdlib.h>
@@ -3371,7 +3610,18 @@ int main() {
 }
 
 Q52
-
+An automated robot operates in a warehouse and must transport packages between 
+storage locations while avoiding obstacles. 
+Develop an ACO-based pathfinding system to identify an efficient collision-free path. 
+Requirements: 
+• Represent the warehouse as a 2D grid. 
+• Define free cells and blocked cells. 
+• Initialize pheromone values on possible movements. 
+• Use distance to destination as heuristic information. 
+• Implement ant movement and pheromone updating. 
+• Identify the shortest feasible path. 
+• Display the path on the warehouse grid. 
+Expected output: Optimized robot navigation path.
 // QUESTION 52
 #include <stdio.h>
 #include <stdlib.h>
@@ -3542,7 +3792,19 @@ int main() {
 }
 
 Q53
-
+An electric vehicle must travel from its starting location to a destination through a city 
+with multiple charging stations. The vehicle has limited battery capacity, and each 
+charging station is located at a different distance. 
+Develop an ACO-based route planning system to minimize travelling distance while 
+ensuring sufficient battery availability. 
+Requirements: 
+• Represent locations and charging stations as graph nodes. 
+• Define distances and energy consumption between locations. 
+• Include battery capacity constraints. 
+• Implement pheromone-based route selection. 
+• Apply pheromone updating. 
+• Identify an energy-efficient feasible route. 
+Expected output: Optimized EV route with charging station selection.
 // QUESTION 53
 #include <stdio.h>
 #include <stdlib.h>
@@ -3721,7 +3983,19 @@ int main() {
 
 
 Q54
-
+A municipality wants to establish a water distribution network connecting a central 
+reservoir to multiple residential areas. Different pipeline connections have different 
+installation costs. 
+Develop an ACO-based optimization system to identify a low-cost network connecting 
+all required locations. 
+Requirements: 
+• Represent water distribution points as graph nodes. 
+• Define pipeline installation costs. 
+• Initialize pheromone values. 
+• Define heuristic information using installation costs. 
+• Apply pheromone evaporation and deposition. 
+• Identify a low-cost connected network. 
+Expected output: Optimized pipeline network and total installation cost.
 // QUESTION 54
 #include <stdio.h>
 #include <stdlib.h>
@@ -3876,7 +4150,18 @@ int main() {
 }
 
 Q55
-
+A machine learning dataset contains 20 features. Some features are irrelevant or 
+redundant and increase the complexity of the classification model. 
+Develop an ACO-based feature selection system to identify an optimal subset of 
+features. 
+Requirements: 
+• Represent features as nodes in a feature selection process. 
+• Allow each ant to construct a candidate feature subset. 
+• Define fitness using classification accuracy and number of selected features. 
+• Update pheromone values based on solution quality.
+• Identify the best feature subset. 
+• Compare classification performance using all features and selected features. 
+Expected output: Optimal feature subset and classification accuracy. 
 // QUESTION 55
 #include <stdio.h>
 #include <stdlib.h>
@@ -4052,7 +4337,18 @@ int main() {
 
 
 Q56
-
+A medical imaging application needs to segment an image into multiple regions based 
+on pixel intensity. 
+Develop an ACO-based image segmentation system to identify suitable intensity 
+thresholds. 
+Requirements: 
+• Represent candidate threshold combinations as solutions. 
+• Define fitness using segmentation quality. 
+• Allow ants to construct threshold combinations. 
+• Update pheromone values based on segmentation performance. 
+• Display the original and segmented images. 
+• Compare segmentation results. 
+Expected output: Segmented image with optimized threshold values. 
 // QUESTION 56
 #include <stdio.h>
 #include <stdlib.h>
@@ -4217,7 +4513,17 @@ int main() {
 
 
 Q57
-
+ A telecom company wants to install communication towers in a city to provide 
+maximum geographical coverage at minimum installation cost. 
+Develop an ACO-based tower placement system. 
+Requirements: 
+• Represent possible tower locations as nodes. 
+• Define coverage areas and installation costs. 
+• Define fitness based on coverage and cost. 
+• Apply pheromone-based solution construction. 
+• Update pheromone values based on solution quality. 
+• Identify suitable tower locations. 
+Expected output: Optimized tower placement and coverage percentage. 
 // QUESTION 57
 #include <stdio.h>
 #include <stdlib.h>
@@ -4364,7 +4670,18 @@ int main() {
 
 
 Q58
-
+A university needs to schedule examinations for multiple subjects across available 
+time slots. Some subjects have common students and cannot be conducted 
+simultaneously. 
+Develop an ACO-based examination timetable optimization system. 
+Requirements: 
+• Represent subjects and available time slots. 
+• Allow ants to construct candidate timetables. 
+• Define a fitness function based on examination conflicts. 
+• Penalize simultaneous examinations for subjects having common students. 
+• Apply pheromone updating. 
+• Generate a timetable with minimum conflicts. 
+Expected output: Optimized examination timetable. 
 // QUESTION 58
 #include <stdio.h>
 #include <stdlib.h>
@@ -4498,7 +4815,16 @@ int main() {
 }
 
 Q59
-
+Real-world scenario: An autonomous robot must transport a package from a storage 
+location to a dispatch station while avoiding obstacles. 
+Problem statement 
+A warehouse is represented as a 6 × 6 grid. 
+• 0 represents a free cell. 
+• 1 represents an obstacle. 
+• S represents the starting position. 
+• G represents the goal position. 
+The robot can move in four directions: up, down, left and right. 
+Implement a A* search-based navigation system to find a path from S to G. 
 // QUESTION 59
 #include <stdio.h>
 #include <stdlib.h>
@@ -4634,7 +4960,16 @@ int main() {
 }
 
 Q60
-
+Real-world scenario: An autonomous robot must transport a package from a storage 
+location to a dispatch station while avoiding obstacles. 
+Problem statement 
+A warehouse is represented as a 6 × 6 grid. 
+• 0 represents a free cell. 
+• 1 represents an obstacle. 
+• S represents the starting position. 
+• G represents the goal position. 
+The robot can move in four directions: up, down, left and right. 
+Implement a Best first search-based navigation system to find a path from S to G.
 // QUESTION 60
 #include <stdio.h>
 #include <stdlib.h>
@@ -4769,7 +5104,20 @@ int main() {
 
 
 Q61
-
+Real-world scenario: A college timetable generator must assign courses to available 
+time slots without violating scheduling constraints. 
+Problem statement 
+A department must schedule five courses: 
+Course Faculty Student group 
+AI Faculty A Group 1 
+CN Faculty B Group 1 
+DBMS Faculty A Group 2 
+OS Faculty C Group 2 
+ML Faculty B Group 3 
+There are four available time slots and three classrooms. 
+The same faculty member or student group cannot attend two courses simultaneously. 
+Tasks 
+ Implement a search algorithm to generate a valid timetable.
 // QUESTION 61
 #include <stdio.h>
 
@@ -4861,7 +5209,20 @@ int main() {
 
 
 Q62
-
+Real-world scenario: A college timetable generator must assign courses to available 
+time slots without violating scheduling constraints. 
+Problem statement 
+A department must schedule five courses: 
+Course Faculty Student group 
+AI Faculty A Group 1 
+CN Faculty B Group 1 
+DBMS Faculty A Group 2 
+OS Faculty C Group 2 
+ML Faculty B Group 3 
+There are four available time slots and three classrooms. 
+The same faculty member or student group cannot attend two courses simultaneously. 
+Tasks 
+ Implement a CSP algorithm to generate a valid timetable. 
 // QUESTION 62
 #include <stdio.h>
 
